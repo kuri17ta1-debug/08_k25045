@@ -2,14 +2,20 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>占い結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
 </head>
 <body>
-  <h1>占い結果</h1>
-  <p>名前：{{ name }}</p>
-  <p>生年月日：{{ birthday }}</p>
-  <p>運勢：{{ stars }}（{{ rank }}）</p>
-  <p>{{ message }}</p>
-  <p><a href="/uranai">もう一度占う</a> / <a href="/">トップへ戻る</a></p>
+  <div class="card {% if is_error %}error{% endif %}">
+    <h1>✦ 占い結果 ✦</h1>
+    {% if not is_error %}
+      <p>{{ name }} さん（{{ birthday }}）</p>
+    {% endif %}
+    <div class="stars">{{ stars }}</div>
+    <p>運勢 {{ rank }} / 5</p>
+    <p class="message">{{ message }}</p>
+    <p><a href="/uranai">もう一度占う</a> / <a href="/">トップへ戻る</a></p>
+  </div>
 </body>
 </html>
